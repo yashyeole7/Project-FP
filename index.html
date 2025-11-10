@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>शेती उपकरण भाडे प्रणाली — Farm Equipment Rental System</title>
+  <meta name="description" content="शेतकऱ्यांसाठी उपकरणे भाड्याने देण्याचे आणि घेण्याचे व्यासपीठ — लिस्टिंग, बुकिंग आणि व्यवहार व्यवस्थापन"> 
+  <style>
+    /* Basic reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family: 'Segoe UI', Roboto, Arial, sans-serif;line-height:1.6;color:#1f2937;background:#f8fafc}
+    a{color:inherit;text-decoration:none}
+    header{background:linear-gradient(90deg,#0ea5a4, #06b6d4);color:white;padding:20px 16px}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-weight:700;font-size:20px}
+    .nav-links{display:flex;gap:12px}
+    .btn{background:#fff;color:#0f172a;padding:8px 12px;border-radius:8px;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;padding:40px 0}
+    .hero h1{font-size:34px;margin-bottom:12px}
+    .hero p{color:#0f172a;opacity:0.9}
+    .search-card{background:white;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.08)}
+    .search-row{display:flex;gap:8px}
+    .search-row input, .search-row select{flex:1;padding:10px;border:1px solid #e6eef2;border-radius:8px}
+    .search-row button{padding:10px 14px;border-radius:8px;border:none;background:#0ea5a4;color:white;font-weight:700}
+
+    /* Features */
+    .features{display:flex;gap:12px;margin-top:22px}
+    .feature{flex:1;background:white;padding:16px;border-radius:10px;box-shadow:0 4px 12px rgba(2,6,23,0.06)}
+    .feature h3{margin-bottom:8px}
+
+    /* Equipment grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+    .card{background:white;border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .card h4{margin:10px 0 6px;font-size:18px}
+    .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#374151}
+    .price{font-weight:700;color:#065f46}
+    .card .actions{margin-top:10px;display:flex;gap:8px}
+    .btn-outline{border:1px solid #d1e8ea;padding:8px;border-radius:8px;background:transparent}
+
+    /* Filters & sidebar */
+    .layout{display:grid;grid-template-columns:260px 1fr;gap:18px;margin-top:30px}
+    .sidebar{background:white;padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+    .filter-group{margin-bottom:12px}
+    label{display:block;margin-bottom:6px;font-weight:600}
+    input[type=range]{width:100%}
+
+    /* Booking modal (simple) */
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,0.5);display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:opacity .18s}
+    .modal.open{visibility:visible;opacity:1}
+    .modal-card{background:white;padding:20px;border-radius:12px;width:520px;max-width:96%}
+    .form-row{display:flex;gap:8px;margin-bottom:10px}
+    .form-row input, .form-row select, textarea{flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef2}
+    textarea{min-height:100px}
+
+    /* Dashboard table */
+    table{width:100%;border-collapse:collapse;background:white;border-radius:8px;overflow:hidden}
+    th,td{padding:12px;text-align:left;border-bottom:1px solid #eef2f7}
+
+    /* Footer */
+    footer{margin-top:40px;padding:20px 0;background:#0f172a;color:#e6eef2}
+    .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .layout{grid-template-columns:1fr}
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">शेतउपकरण भाडे (FarmRent) </div>
+        <div class="nav-links">
+          <a href="#list">उपकरणे</a>
+          <a href="#dashboard">डॅशबोर्ड</a>
+          <a href="#about">आमच्याबद्दल</a>
+          <a class="btn" href="#contact">संपर्क</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h1>शेती उपकरण भाड्याने घ्या किंवा द्या — सहज, सुरक्षित आणि पारदर्शक</h1>
+        <p>शेतकऱ्यांसाठी बनवलेले, स्थानिक उपकरणे शोधा — ट्रॅक्टर, प्लाऊ, सिड, थ्रेशर व इतर.  सूची तयार करा, बुकिंग करा आणि व्यवहार ऑनलाइन व्यवस्थापित करा.</p>
+
+        <div class="features">
+          <div class="feature">
+            <h3>स्थानिक पुरवठादार</h3>
+            <p>आपल्या शेजारील शेतकऱ्याकडून किंवा स्थानिक व्यापार्‍यांकडून उपकरणे भाड्याने घ्या.</p>
+          </div>
+          <div class="feature">
+            <h3>लवकर बुकिंग</h3>
+            <p>अतिशय सोप्या बुकिंग प्रक्रियेने आपल्या कामासाठी वेळीच उपकरण मिळवा.</p>
+          </div>
+          <div class="feature">
+            <h3>सुरक्षित व्यवहार</h3>
+            <p>ऑनलाइन पेमेंट आणि व्यवहार ट्रॅकिंग — पारदर्शकता आणि विश्वास वाढवते.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="search-card">
+          <h3>उपकरण शोधा</h3>
+          <div class="search-row" style="margin-top:10px">
+            <input type="text" placeholder="शहर/पोस्टकोड किंवा उपकरणाचे नाव">
+            <select>
+              <option>सर्व वर्ग</option>
+              <option>ट्रॅक्टर</option>
+              <option>प्लाऊ</option>
+              <option>थ्रेशर</option>
+            </select>
+            <button>शोधा</button>
+          </div>
+          <p style="margin-top:10px;font-size:13px;color:#334155">उपलब्ध उपकरणे, दर आणि शर्ते येथे दिसतील — बुकिंगसाठी नोंदणी आवश्यक आहे.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Main layout with sidebar filters and listings -->
+    <section class="layout" id="list">
+      <aside class="sidebar">
+        <div class="filter-group">
+          <label>श्रेणी</label>
+          <select>
+            <option>सर्व</option>
+            <option>ट्रॅक्टर</option>
+            <option>प्लाऊ</option>
+            <option>शेतीमशीन</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>दर (रु. / दिवस)</label>
+          <input type="range" min="500" max="10000" value="2500">
+        </div>
+        <div class="filter-group">
+          <label>उपलब्धता</label>
+          <select>
+            <option>सर्व</option>
+            <option>आजपासून उपलब्ध</option>
+            <option>या महिन्यात</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>शोध शब्द</label>
+          <input type="text" placeholder="उदा. 30HP ट्रॅक्टर">
+        </div>
+        <div style="margin-top:8px">
+          <button class="btn">फिल्टर लागू करा</button>
+        </div>
+      </aside>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2>उपकरणांची यादी</h2>
+          <div style="font-size:14px;color:#475569">500+ उपकरणे उपलब्ध</div>
+        </div>
+
+        <div class="grid">
+          <!-- Card 1 -->
+          <article class="card">
+            <img src="http://www.machinefinder.com/images/machines/21/3617821/8172452_huge.jpg" alt="ट्रॅक्टर">
+            <h4>John Deere 5065E - 55HP ट्रॅक्टर</h4>
+            <div class="meta"><div>Purv/पुरवठादार: रमेश शेटकर</div><div class="price">रु. 3500/दिवस</div></div>
+            <p style="margin-top:8px;color:#475569;font-size:14px">शक्तीशील आणि कमी इंधन वापर, छोटे ते मध्यम शेतांसाठी योग्य.</p>
+            <div class="actions">
+              <button class="btn-outline" onclick="openDetails('1')">तपशील पहा</button>
+              <button class="btn" onclick="openBooking('1')">बुक करा</button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.2OjZOeOzqbTq8dR9yO_VPAHaE-?pid=Api&P=0&h=180" alt="प्लाऊ">
+            <h4>मल्टीसह प्लाऊ — 2 तुकडे</h4>
+            <div class="meta"><div>Purv: कृषि सप्लाय कंपनी</div><div class="price">रु. 800/दिवस</div></div>
+            <p style="margin-top:8px;color:#475569;font-size:14px">लोखंडी बनावट, हलक्या ते मध्यम जमीनसाठी योग्य.</p>
+            <div class="actions">
+              <button class="btn-outline" onclick="openDetails('2')">तपशील पहा</button>
+              <button class="btn" onclick="openBooking('2')">बुक करा</button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card">
+            <img src="https://www.agriculture-machine.com/wp-content/uploads/2019/05/wheat-threshing-machine.jpg" alt="थ्रेशर">
+            <h4>हथोडी थ्रेशर (छोटा)</h4>
+            <div class="meta"><div>Purv: नंदा एग्री</div><div class="price">रु. 1200/दिवस</div></div>
+            <p style="margin-top:8px;color:#475569;font-size:14px">लवकर धान, गहू यांचे थ्रेशन — विनंतीनुसार ऑपरेटर उपलब्ध.</p>
+            <div class="actions">
+              <button class="btn-outline" onclick="openDetails('3')">तपशील पहा</button>
+              <button class="btn" onclick="openBooking('3')">बुक करा</button>
+            </div>
+          </article>
+
+          <!-- Additional cards would follow similarly -->
+        </div>
+
+        <!-- Pagination (simple) -->
+        <div style="display:flex;justify-content:center;margin-top:18px;gap:8px">
+          <button class="btn-outline">पुढे</button>
+          <button class="btn">1</button>
+          <button class="btn-outline">2</button>
+          <button class="btn-outline">3</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Booking modal -->
+    <div id="bookingModal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <h3>उपकरण बुक करा</h3>
+        <p style="color:#475569;margin-bottom:8px">कृपया बुकिंग तपशील भरा — आम्ही पुरवठादाराशी संपर्क करू.</p>
+        <div class="form-row">
+          <input type="text" placeholder="आपले पूर्ण नाव">
+          <input type="tel" placeholder="संपर्क नंबर">
+        </div>
+        <div class="form-row">
+          <input type="date">
+          <input type="date">
+        </div>
+        <textarea placeholder="काही विशेष सूचना (ऐच्छिक)"></textarea>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
+          <button class="btn-outline" onclick="closeBooking()">रद्द करा</button>
+          <button class="btn">बुक करा आणि पेमेंट</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard mockup -->
+    <section id="dashboard" style="margin-top:32px">
+      <h2>डॅशबोर्ड — व्यवहार व बुकिंग व्यवस्थापन</h2>
+      <p style="color:#475569">(ही प्रतिकात्मक टेबल दिसवून देण्यासाठी आहे — वास्तविक अॅपमध्ये लॉगिन आवश्यक.)</p>
+      <div style="margin-top:12px;overflow:auto">
+        <table>
+          <thead>
+            <tr><th>बुकिंग आयडी</th><th>उपकरण</th><th>वापरकर्ता</th><th>तारीख</th><th>दर</th><th>स्थिती</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>#BK1001</td><td>John Deere 5065E</td><td>राम सावंत</td><td>2025-10-15 ते 2025-10-18</td><td>रु. 10,500</td><td>पुष्टी झाली</td></tr>
+            <tr><td>#BK1002</td><td>मल्टीसह प्लाऊ</td><td>सिमा देशमुख</td><td>2025-10-20</td><td>रु. 800</td><td>रद्द</td></tr>
+            <tr><td>#BK1003</td><td>हथोडी थ्रेशर</td><td>विनोद पाटील</td><td>2025-11-01</td><td>रु. 1200</td><td>प्रलंबित</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:18px">लेन-देन सारांश</h3>
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <div class="feature" style="flex:1"> <h4>एकूण व्यवहार</h4><p>₹ 1,25,000</p></div>
+        <div class="feature" style="flex:1"> <h4>प्रलंबित बुकिंग</h4><p>5</p></div>
+        <div class="feature" style="flex:1"> <h4>यशस्वी बुकिंग</h4><p>342</p></div>
+      </div>
+    </section>
+
+    <!-- About, FAQ, Contact -->
+    <section id="about" style="margin-top:28px">
+      <h2>आमच्याबद्दल</h2>
+      <p style="color:#475569">FarmRent हे एक समुदायाभिमुख व्यासपीठ आहे जे शेतकऱ्यांना उपकरणे शुद्ध आणि सोयीस्कर पद्धतीने मिळवून देण्यास मदत करते. पुरवठादारांना त्यांच्या उपकरणांचे अतिरिक्त उत्पन्न मिळवण्याची संधी प्रदान केली जाते. आमचे उद्दिष्ट स्थानिक अर्थव्यवस्थेला आणि शेतकऱ्यांच्या उत्पादनक्षमतेला चालना देणे आहे.</p>
+
+      <h3 style="margin-top:12px">वारंवार विचारले जाणारे प्रश्न (FAQ)</h3>
+      <details style="margin-top:8px"><summary>भाडे किती दिले जाते?</summary><p style="padding:8px;color:#475569">दर उपकरणानुसार बदलतात — प्रतिदिन, साप्ताहिक किंवा मुदतीनुसार दर बदलवले जाऊ शकतात.</p></details>
+      <details style="margin-top:8px"><summary>ओपरेटर समाविष्ट आहे का?</summary><p style="padding:8px;color:#475569">काही उपकरणांसाठी ऑपरेटर समाविष्ट असू शकतो — लिस्टिंगमध्ये दिलेले असेल.</p></details>
+
+      <h3 style="margin-top:12px" id="contact">संपर्क</h3>
+      <p style="color:#475569">आपण आमच्याशी खालील फॉर्मद्वारे संपर्क करू शकता किंवा थेट कॉल करा.</p>
+      <div style="background:white;padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(2,6,23,0.04)">
+        <form>
+          <div class="form-row"><input type="text" placeholder="नाव"><input type="email" placeholder="ईमेल"></div>
+          <div class="form-row"><input type="tel" placeholder="संपर्क नंबर"><input type="text" placeholder="विषय"></div>
+          <textarea placeholder="आपला संदेश"></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn">पाठवा</button></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong>FarmRent</strong>
+          <p style="margin-top:6px;color:#cbd5e1">शेती उपकरण भाडे देणे आणि घेणे — स्थानिक, पारदर्शक आणि सुरक्षित.</p>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700">संपर्क: +91 98765 43210</div>
+          <div style="opacity:0.9">ईमेल: help@farmrent.in</div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;color:#94a3b8;font-size:13px">© 2025 FarmRent — सर्व हक्क राखीव</div>
+    </div>
+  </footer>
+
+  <script>
+    // साधी इंटरएक्टिविटी — पूर्ण अॅपइंटनेस नाही
+    function openBooking(id){
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      // येथे तुम्ही निवडलेल्या उपकरणाचे डेटाला भरू शकता
+    }
+    function closeBooking(){
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+    }
+    function openDetails(id){
+      alert('उपकरण ID: ' + id + '\n\nतपशील पृष्ठ येत आहे — (ही प्रतिकात्मक सूचना).');
+    }
+
+    // Esc कीने मोडेल बंद
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeBooking(); }});
+  </script>
+</body>
+</html>
